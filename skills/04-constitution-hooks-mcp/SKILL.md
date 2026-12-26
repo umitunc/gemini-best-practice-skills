@@ -1,5 +1,6 @@
 ---
 name: constitution-hooks-mcp
+version: "1.0.0"
 description: >-
   Author and maintain Antigravity customizations: lean <60-line AGENTS.md/GEMINI.md
   constitutions, progressive-disclosure skills, plugin.json bundles, deterministic

@@ -1,5 +1,6 @@
 ---
 name: video-production-motion-pipeline
+version: "1.1.0"
 description: >-
   Produce cinematic videos, commercial reels, UGC ads, seamless loops, and 30s
   multi-turn sequences combining Nano Banana 3 locked keyframes, Gemini Omni 1.2
@@ -33,3 +34,9 @@ Never gamble on raw text-to-video alone when visual consistency, brand identity,
 - **Prevent Unwanted Cuts:** Omni defaults to multi-shot narrative cuts; include *"In a single continuous unbroken shot, no scene cuts"* when you need one coherent take.
 - **Surgical Video Edits:** Keep edit prompts short and explicit, ending with **`"Keep everything else the same."`** (over-describing the existing scene causes unintended drift).
 - **Regional Constraint Awareness:** Uploading source videos for editing, extension, or video-reference is restricted in EEA, UK, Switzerland, and select US jurisdictions (returns empty output / `0` output tokens). Fall back to Nano Banana 3 keyframe-to-video workflows when operating under regional upload limits.
+
+## 3. Programmatic 9:16 Reels, Animated Mascots & Retention (Remotion)
+
+When producing vertical educational Reels/Shorts in **Remotion** instead of raw AI video clips, pair this pipeline with [`remotion-reels-broadcast-storytelling`](../17-remotion-reels-broadcast-storytelling/SKILL.md):
+- **Anti-Slide-Deck Law:** Combine moving backdrops, animated diagrams, a multi-pose 2D animated mascot (`shocked`, `explaining`, `pointing`, `celebrate`) with **30fps RMS `audioEnv`** energy/lip-sync, and keyword-highlighted captions.
+- **Retention Mechanics:** Start with a **1.3-second in-media-res hook**, trigger a visual pattern interrupt (`CameraRig` zoom/shake or pose swap) every **2–3 seconds**, and follow an **Open-Loop 4-act arc** (`35–55s` target) ending with a sharp dilemma CTA.

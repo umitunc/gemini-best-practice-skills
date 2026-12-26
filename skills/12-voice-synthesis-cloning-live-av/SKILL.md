@@ -1,5 +1,6 @@
 ---
 name: voice-synthesis-cloning-live-av
+version: "1.0.0"
 description: >-
   Build studio voiceovers, custom/replicated voices, local RVC vocal timbre
   pipelines, 8-hour diarized transcriptions, and real-time WebRTC conversational

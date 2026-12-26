@@ -1,5 +1,6 @@
 ---
 name: decision-engine-triage
+version: "1.0.0"
 description: >-
   Replace slow, expensive generative LLM JSON classification with zero-output-token
   calibrated probability triage and visual hill-climb QA using gemini-decision-2.

@@ -1,5 +1,6 @@
 ---
 name: multi-agent-swarm-workflows
+version: "1.0.0"
 description: >-
   Orchestrate parallel subagents, dynamic Python run_workflow pipelines with
   token budgets, /swarm isolated workspaces, scheduled background automations,

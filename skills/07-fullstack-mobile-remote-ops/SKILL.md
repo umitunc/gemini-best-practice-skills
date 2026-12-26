@@ -1,5 +1,6 @@
 ---
 name: fullstack-mobile-remote-ops
+version: "1.0.0"
 description: >-
   Build, debug, verify, and deploy polyglot full-stack web apps (Laravel/PHP,
   Rust, TypeScript/Node/React), cross-platform mobile apps (Flutter/Dart MCP,

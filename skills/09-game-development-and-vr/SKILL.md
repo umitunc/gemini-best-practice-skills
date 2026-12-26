@@ -1,5 +1,6 @@
 ---
 name: game-development-and-vr
+version: "1.0.0"
 description: >-
   Architect, prototype, and build 2D, 3D, mobile one-finger, and VR (Meta Quest 3)
   games across Godot 4, Unity, and Three.js/WebGPU, plus real-time interactive

@@ -1,5 +1,6 @@
 ---
 name: engineering-spine-plan-to-ship
+version: "1.0.0"
 description: >-
   Execute disciplined software engineering from raw idea to production without
   vibe-coding drift: interactive /grill-me architecture interviews, vertical

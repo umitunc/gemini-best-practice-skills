@@ -1,5 +1,6 @@
 ---
 name: growth-ugc-outreach-automation
+version: "1.0.0"
 description: >-
   Build end-to-end autonomous market discovery, GeoSEO/website auditing,
   zero-output-token lead/hook triage, parallel bespoke asset & demo generation,

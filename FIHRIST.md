@@ -24,7 +24,7 @@ flowchart TD
     D2 --> S2["08-ui-craft-motion-generative-ui + 02-decision-engine-triage (Visual Ratchet)"]
     D3 --> S3["09-game-development-and-vr (Genie 4) + 10-3d-design-cad-spatial-web"]
     D4 --> S4["11-music-production-audio-hybrid (Lyria 4) + 12-voice-synthesis-cloning-live-av"]
-    D5 --> S5["13-video-production-motion-pipeline (Omni 1.2) + 14-visual-art-decoupage (Nano Banana 3)"]
+    D5 --> S5["13-video-production-motion-pipeline (Omni 1.2) + 17-remotion-reels-broadcast-storytelling + 14-visual-art-decoupage"]
     D6 --> S6["02-decision-engine-triage + 15-deep-research-rag + 16-growth-ugc-outreach"]
 ```
 
@@ -65,11 +65,12 @@ flowchart TD
 2. **Yerel Kayıpsız GPU Stüdyo Zinciri:** Tüm ara dosyaları **24-bit PCM WAV** tut (ara aşamada MP3 yasak). Yerelde `Demucs` (`htdemucs_ft --int24`) ile vokal/davul/bas/diğer kanallarını ayır -> gerekirse vokal kanalını yerel **RVC** modelinden geçir -> `scripts/audio_master_lufs.py` (`FFmpeg` çift geçişli EBU R128) ile **`-14.0 LUFS`** ve **`-1.0 dBTP` True Peak** değerine master et.
 3. **Stüdyo TTS & Gerçek Zamanlı Ses (`gemini-3.8-flash-tts` & `gemini-live-1`):** TTS metnine yalnızca okunacak saf metni ve İngilizce açılı parantez nefes/durak etiketlerini (`<short pause>`, `<breath>`, `<sigh>`) koy; karakter kimliğini `-v` / `voices create` içinde, duygu/tonlamayı `--style` içinde tanımla. Gerçek zamanlı sesli/görüntülü uygulamalarda tarayıcıdan doğrudan WebRTC + arka uçta üretilmiş geçici `auth_tokens/...` kullan.
 
-### G. Video Prodüksiyonu, Görsel Sanat & Dekupaj (`13` + `14`)
+### G. Video Prodüksiyonu, Görsel Sanat & Dekupaj (`13` + `14` + `17`)
 1. **Kilitli Başlangıç Karesi (Locked Keyframe) Sinema Hattı:** Doğrudan metinden videoya atlamak yerine önce `Nano Banana 3` ile kusursuz başlangıç (ve gerekiyorsa bitiş) karelerini üret; ardından `gemini-omni-1.2-flash` içine doğal dille bağla (*"Use this image as the starting frame..."*). Önce `360p/720p` taslakta hareketi doğrula, onaylanan sahneyi `1080p/4K` render al ve `previous_interaction_id` ile `30` saniyeye kadar uzat. Video düzenlerken promptun sonuna **`"Keep everything else the same."`** ekle; sesi sıfırdan üretmek istiyorsan yüklemeden önce `ffmpeg -an` ile ses kanalını sil.
 2. **Bulut + Yerel Görsel Hibrit Hattı:**
    - **Nano Banana 3 (`v1beta`):** Doğal şeffaf RGBA dekupaj (`background="transparent"`), tek çağrıda 3-6 katmanlı sahne ayrıştırma (parallax/motion için), piksel hassasiyetli `base_image + mask` düzenleme, düzenlenebilir katmanlı vektör **`svg_layering`** ve `2K -> 8K` yükseltme.
    - **Yerel GPU (`ComfyUI` + `Real-ESRGAN`):** Özel LoRA/ControlNet setleri, binlerce ürünlük toplu arka plan silme (`BiRefNet`) ve sıfır maliyetli 4x doku/görsel büyütme.
+3. **Programatik 9:16 Remotion Yayın Kurgusu (`17`, `v1.1.0`):** Dashboard/slayt yasağı, `1.3s` in-media-res hook, her `2-3s`'de `CameraRig` ritim kırılımı, açık döngü 4 perde hikâye, 4 pozlu **2D maskot + 30fps RMS lip-sync/bounce** ve çoklu kare `remotion still` QA.
 
 ### H. Büyük Veri Eleme, Multimodal RAG & Otonom Büyüme (`02` + `15` + `16`)
 1. **Sıfır Çıktı Tokenlı Veri Süzgeci (`gemini-decision-2`):** 10.000 öğrenci sınav kaydını, müşteri adayını veya 50 viral UGC kancasını değerlendirirken üretken modele metin yazdırma; `client.decisions.create` ile saniyenin altında olasılık puanlarıyla ele, yalnızca en iyi %10-20'lik dilimi `Neon`/`Carbon` üretim hattına sok.

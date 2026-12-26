@@ -1,5 +1,6 @@
 ---
 name: deep-research-rag-knowledge
+version: "1.0.0"
 description: >-
   Architect high-accuracy knowledge retrieval, multimodal search, and autonomous
   research pipelines using Gemini 1M Long Context caching, Managed File Search,

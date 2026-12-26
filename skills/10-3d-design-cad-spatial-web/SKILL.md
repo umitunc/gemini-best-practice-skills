@@ -1,5 +1,6 @@
 ---
 name: 3d-design-cad-spatial-web
+version: "1.0.0"
 description: >-
   Engineer precision parametric CAD models (build123d, CadQuery, OpenSCAD,
   manifold-3d WASM CSG), Blender MCP scene pipelines, Nano Banana 3 depth/normal

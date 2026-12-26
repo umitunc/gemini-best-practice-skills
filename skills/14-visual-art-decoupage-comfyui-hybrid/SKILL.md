@@ -1,5 +1,6 @@
 ---
 name: visual-art-decoupage-comfyui-hybrid
+version: "1.0.0"
 description: >-
   Create studio photography, transparent RGBA cutouts (decoupage), 3-6 layer
   canvas decompositions, pixel-exact hard-mask edits, editable layered SVGs, 8K

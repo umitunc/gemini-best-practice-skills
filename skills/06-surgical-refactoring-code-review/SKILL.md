@@ -1,5 +1,6 @@
 ---
 name: surgical-refactoring-code-review
+version: "1.0.0"
 description: >-
   Perform zero-regression code refactoring, legacy modernization, strangler-fig
   migrations, performance optimization, and high-empathy/high-rigor code reviews.

@@ -18,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 UTF8_BOM = b"\xef\xbb\xbf"
 SECRET_RE = re.compile(r"(AIza[0-9A-Za-z\-_]{35}|ghp_[0-9A-Za-z]{36}|sk-[0-9A-Za-z]{40,})")
+SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
 
 def check_no_bom_and_secrets(errors: list[str]) -> int:
@@ -56,7 +57,11 @@ def check_json_manifests(errors: list[str]) -> None:
             errors.append(f"[MISSING] Required JSON manifest missing: {rel_str}")
             continue
         try:
-            json.loads(p.read_text(encoding="utf-8"))
+            data = json.loads(p.read_text(encoding="utf-8"))
+            if rel_str == "plugin.json":
+                ver = str(data.get("version", ""))
+                if not SEMVER_RE.match(ver):
+                    errors.append(f"[SEMVER] plugin.json version '{ver}' must match MAJOR.MINOR.PATCH.")
         except Exception as exc:
             errors.append(f"[JSON] Invalid JSON in {rel_str}: {exc}")
 
@@ -83,8 +88,12 @@ def check_skills(errors: list[str]) -> int:
             errors.append(f"[FRONTMATTER] Unclosed YAML frontmatter in skills/{item.name}/SKILL.md.")
             continue
         fm = content[4:end_idx]
-        if "name:" not in fm or "description:" not in fm:
-            errors.append(f"[FRONTMATTER] Missing name or description in skills/{item.name}/SKILL.md.")
+        if "name:" not in fm or "description:" not in fm or "version:" not in fm:
+            errors.append(f"[FRONTMATTER] Missing name, version, or description in skills/{item.name}/SKILL.md.")
+        else:
+            vm = re.search(r'^version:\s*["\']?([0-9]+\.[0-9]+\.[0-9]+)["\']?\s*$', fm, re.M)
+            if not vm:
+                errors.append(f"[SEMVER] Invalid SemVer version in skills/{item.name}/SKILL.md.")
         lines = content.splitlines()
         if len(lines) > 180:
             errors.append(

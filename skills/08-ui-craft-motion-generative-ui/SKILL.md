@@ -1,5 +1,6 @@
 ---
 name: ui-craft-motion-generative-ui
+version: "1.0.0"
 description: >-
   Design and engineer high-taste, anti-slop web/desktop/mobile interfaces,
   physics-accurate animations, spatial glass/editorial layouts, and inline

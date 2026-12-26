@@ -4,9 +4,9 @@
   <img src="./assets/logo.svg" width="112" height="112" alt="Gemini Best Practice Skills Logo" />
 </p>
 
-> **TR:** Google **Antigravity** ve **Gemini 4 / Multimodal API** ekosistemini %100 kapasiteyle, minimum token maliyetiyle ve sıfır "AI slop" ile kullanmak için hazırlanmış **Mühendislik & Üretim Anayasası**, **Token-Optimal Model Yönlendiricisi**, **Deterministik Güvenlik Kancaları (`hooks.json`)** ve **16 Uzmanlık Yeteneği (`SKILL.md`)** kütüphanesi.
+> **TR:** Google **Antigravity** ve **Gemini 4 / Multimodal API** ekosistemini %100 kapasiteyle, minimum token maliyetiyle ve sıfır "AI slop" ile kullanmak için hazırlanmış **Mühendislik & Üretim Anayasası**, **Token-Optimal Model Yönlendiricisi**, **Deterministik Güvenlik Kancaları (`hooks.json`)** ve **17 SemVer Sürümlü Uzmanlık Yeteneği (`SKILL.md`)** kütüphanesi.
 >
-> **EN:** A complete open-source **Constitution**, **Token-Optimal Model Router**, **Deterministic Safety Hooks**, and **16 Progressive-Disclosure Agent Skills** spanning Software Engineering, Surgical Refactoring, UI/Motion Craft, Game & VR Development, Parametric 3D/CAD, Hybrid Local+Cloud Music & Vocal Production, Generative Cinema, Visual Art/Decoupage, Multimodal RAG, and Autonomous Growth Pipelines.
+> **EN:** A complete open-source **Constitution**, **Token-Optimal Model Router**, **Deterministic Safety Hooks**, and **17 SemVer-Versioned Progressive-Disclosure Agent Skills** spanning Software Engineering, Surgical Refactoring, UI/Motion Craft, Game & VR Development, Parametric 3D/CAD, Hybrid Local+Cloud Music & Vocal Production, Generative Cinema, Remotion 9:16 Broadcast Storytelling, Visual Art/Decoupage, Multimodal RAG, and Autonomous Growth Pipelines.
 
 ---
 
@@ -67,7 +67,7 @@ git clone https://github.com/umitunc/gemini-best-practice-skills.git ~/.gemini/c
 
 ---
 
-## 16 Uzmanlık Yeteneği Fihristi / Categorized Skills Index
+## 17 Uzmanlık Yeteneği Fihristi / Categorized Skills Index (`SemVer v1.1.0`)
 
 ### I. Anayasa, Token Ekonomisi & Çoklu Ajan Orkestrasyonu
 | # | Skill | Odak & Ne Zaman Tetiklenir? |
@@ -98,6 +98,7 @@ git clone https://github.com/umitunc/gemini-best-practice-skills.git ~/.gemini/c
 | 12 | [`voice-synthesis-cloning-live-av`](./skills/12-voice-synthesis-cloning-live-av/SKILL.md) | `gemini-3.8-flash-tts` (Voice Design/Replication + `<breath>` etiketleri), yerel `RVC` vokal tını hattı, `gemini-transcribe-1` (8 saat) ve WebRTC `gemini-live-1` / `duplex-1` |
 | 13 | [`video-production-motion-pipeline`](./skills/13-video-production-motion-pipeline/SKILL.md) | **Locked Keyframe Studio Yöntemi**: `Nano Banana 3` başlangıç karesi -> `gemini-omni-1.2-flash` (4K, R2V, `"Keep everything else the same"` kurgu, 30sn uzatma) + yerel `FFmpeg` |
 | 14 | [`visual-art-decoupage-comfyui-hybrid`](./skills/14-visual-art-decoupage-comfyui-hybrid/SKILL.md) | `gemini-nano-banana-3` (`v1beta` doğal RGBA dekupaj, 3-6 katman ayrıştırma, hard-mask, düzenlenebilir katmanlı SVG, 8K, derinlik/normal haritaları) + yerel `ComfyUI` & `Real-ESRGAN` |
+| 17 | [`remotion-reels-broadcast-storytelling`](./skills/17-remotion-reels-broadcast-storytelling/SKILL.md) | **Slayt/Dashboard karşıtı 9:16 Remotion yayın standardı (`v1.1.0`)**: `1.3s` in-media-res hook, `2s` ritim kırılımı (`CameraRig`), açık döngü hikâye, 4 pozlu **2D maskot + 30fps RMS lip-sync** ve görsel QA |
 
 ### V. Bilgi Mimarisi, Multimodal RAG & Otonom Büyüme
 | # | Skill | Odak & Ne Zaman Tetiklenir? |

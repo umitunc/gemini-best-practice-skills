@@ -1,5 +1,6 @@
 ---
 name: music-production-audio-hybrid
+version: "1.0.0"
 description: >-
   Compose, arrange, edit stems, and master studio-quality music combining cloud
   Gemini Lyria 4 (48 kHz WAV, multi-turn timestamp inpainting, stem edits) and

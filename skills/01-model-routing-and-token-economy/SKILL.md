@@ -1,5 +1,6 @@
 ---
 name: model-routing-token-economy
+version: "1.0.0"
 description: >-
   Select the optimal Gemini and Antigravity model, thinking effort level, cache
   strategy, and local-vs-remote compute target to maximize output quality while
