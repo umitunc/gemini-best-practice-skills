@@ -114,10 +114,10 @@ def check_json_manifests(root: Path, errors: list[str]) -> None:
             if not SEMVER_RE.match(ver):
                 errors.append(f"[SEMVER] plugin.json version '{ver}' must match MAJOR.MINOR.PATCH.")
             else:
-                badge_path = root / "assets" / "badges" / "badges-row.svg"
+                badge_path = root / "assets" / "badges" / "version.svg"
                 if badge_path.is_file() and f">{ver}<" not in badge_path.read_text(encoding="utf-8"):
                     errors.append(
-                        f"[VERSION_DRIFT] assets/badges/badges-row.svg is out of sync with plugin.json v{ver}. Run `python scripts/sync_badges.py`."
+                        f"[VERSION_DRIFT] assets/badges/version.svg is out of sync with plugin.json v{ver}. Run `python scripts/sync_badges.py`."
                     )
             logo = data.get("logo")
             if logo:

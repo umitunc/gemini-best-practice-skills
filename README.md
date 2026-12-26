@@ -10,10 +10,10 @@
 
 <p align="center">
   <a href="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml"><img src="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml/badge.svg" width="320" height="20" alt="" /></a>
-</p>
-
-<p align="center">
-  <img src="./assets/badges/badges-row.svg" width="580" height="22" alt="" />
+  <a href="./LICENSE"><img src="./assets/badges/license-mit.svg" width="92" height="20" alt="" /></a>
+  <a href="./CHANGELOG.md"><img src="./assets/badges/version.svg" width="100" height="20" alt="" /></a>
+  <a href="./docs/IMPLEMENTATION_PLAN.md"><img src="./assets/badges/agy-strict.svg" width="170" height="20" alt="" /></a>
+  <a href="./SECURITY.md"><img src="./assets/badges/zero-telemetry.svg" width="194" height="20" alt="" /></a>
 </p>
 
 <p align="center">
