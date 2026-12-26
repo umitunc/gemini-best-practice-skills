@@ -5,11 +5,23 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml"><img src="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml/badge.svg" alt="3-OS Security &amp; Plugin CI" /></a>
-  <a href="./LICENSE"><img src="./assets/badges/license-mit.svg" alt="License: MIT" /></a>
-  <a href="./CHANGELOG.md"><img src="./assets/badges/version.svg" alt="Version: 1.2.0" /></a>
-  <a href="./docs/IMPLEMENTATION_PLAN.md"><img src="./assets/badges/agy-strict.svg" alt="agy strict validated: 0 warnings" /></a>
-  <a href="./SECURITY.md"><img src="./assets/badges/zero-telemetry.svg" alt="Zero Telemetry AST Audited" /></a>
+  <a href="https://truncgil.com" title="Truncgil"><img src="./assets/truncgil.svg" width="134" height="43" alt="" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml"><img src="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml/badge.svg" width="320" height="20" alt="" /></a>
+</p>
+
+<p align="center">
+  <img src="./assets/badges/status-strip.svg" width="580" height="22" alt="" />
+</p>
+
+<p align="center">
+  <a href="https://truncgil.com">truncgil.com</a> ·
+  <a href="./LICENSE">MIT License</a> ·
+  <a href="./CHANGELOG.md">Changelog (v1.2.0)</a> ·
+  <a href="./SECURITY.md">Security &amp; Zero-Telemetry</a> ·
+  <a href="./docs/IMPLEMENTATION_PLAN.md">Architecture Plan</a>
 </p>
 
 > A strict-validated **Google Antigravity Plugin**, **Engineering & Creative Constitution**, **Token-Optimal Model Router**, **Zero-Network Safety Hooks (`hooks.json`)**, and **17 SemVer-Versioned Progressive-Disclosure Agent Skills (`SKILL.md`)** compatible with **Google Antigravity**, **Gemini CLI**, **Claude Code**, **Cursor**, **GitHub Copilot**, and **Codex CLI**.
