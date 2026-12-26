@@ -1,0 +1,56 @@
+name: Verify Constitution, Security & Cross-Platform Installers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-test:
+    name: Trust & Plugin Suite (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run deterministic constitution & manifest verifier
+        run: python scripts/verify_repo.py
+
+      - name: Run security, hook resilience, and installer unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Smoke-test one-step Bash installer (Linux & macOS)
+        if: runner.os != 'Windows'
+        run: |
+          bash ./install.sh --dry-run
+          bash ./install.sh --gemini-home "$RUNNER_TEMP/gemini-ci" --with-global-constitution
+          test -f "$RUNNER_TEMP/gemini-ci/config/plugins/gemini-best-practice-skills/plugin.json"
+          test -f "$RUNNER_TEMP/gemini-ci/GEMINI.md"
+          bash ./install.sh --gemini-home "$RUNNER_TEMP/gemini-ci" --uninstall
+          test ! -d "$RUNNER_TEMP/gemini-ci/config/plugins/gemini-best-practice-skills"
+
+      - name: Smoke-test one-step PowerShell installer (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          ./install.ps1 -DryRun
+          $ciHome = Join-Path $env:RUNNER_TEMP "gemini-ci"
+          ./install.ps1 -GeminiHome $ciHome -WithGlobalConstitution
+          if (-not (Test-Path "$ciHome/config/plugins/gemini-best-practice-skills/plugin.json")) { throw "Plugin missing" }
+          if (-not (Test-Path "$ciHome/GEMINI.md")) { throw "Global GEMINI.md missing" }
+          ./install.ps1 -GeminiHome $ciHome -Uninstall
+          if (Test-Path "$ciHome/config/plugins/gemini-best-practice-skills") { throw "Uninstall failed" }

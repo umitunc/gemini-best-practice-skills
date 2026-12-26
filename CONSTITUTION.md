@@ -1,59 +1,59 @@
-# Gemini & Antigravity Mühendislik ve Üretim Anayasası (`CONSTITUTION.md`)
+# Gemini & Antigravity Engineering & Production Constitution (`CONSTITUTION.md`)
 
-Bu doküman, `gemini-best-practice-skills` reposundaki tüm kuralların, model yönlendirme kararlarının ve 16 uzmanlık yeteneğinin arkasındaki **kuramsal mimariyi** tanımlar. Ajanlar her turda kök dizindeki yalın [`AGENTS.md`](./AGENTS.md) (`< 60` satır) dosyasını okur; mimari gerekçeler ve sistem tasarımı ilkeleri ise bu anayasada kayıtlıdır.
-
----
-
-## Madde 1 — Koşum Takımı Kuramı (The Harness Theorem)
-
-Bir temel modelin (Gemini 4 Carbon / Neon) ham zekası sabit olsa bile ürettiği sonuç, içinde çalıştığı **koşum takımının (harness)** yetenekleriyle çarpılır:
-- **Tarayıcı Sohbet Penceresi:** Şefi boş bir odada tek bir mikrodalga fırınla bırakmaktır. Dosya ağacını göremez, kendi kodunu derleyemez, tarayıcıda mobil taşmayı test edemez ve hatalarını kendi kendine düzeltemez.
-- **Tam Donanımlı Antigravity Harness:** Aynı şefe tam teşekküllü bir mutfak, yerel GPU araçları (`FFmpeg`, `ComfyUI`, `Demucs`, `ADB`), canlı tarayıcı denetçisi (`browser`), çoklu ajan orkestrasyonu (`run_workflow`, `/swarm`) ve deterministik güvenlik kancaları (`hooks.json`) vermektir.
-
-**Kural:** Hiçbir üretim görevi soyut metin sohbetinde bırakılmaz; her çıktı kendi doğrulama döngüsüyle (derleme, test, ekran görüntüsü, LUFS ölçümü veya su geçirmez manifold kontrolü) kanıtlanır.
+This document defines the **architectural theory** behind every rule, model-routing decision, and progressive-disclosure skill in `gemini-best-practice-skills`. Agents read the lean [`rules/AGENTS.md`](./rules/AGENTS.md) (`<60` lines) on every turn; the deeper rationale and systems principles live here.
 
 ---
 
-## Madde 2 — Bağlam Entropisi ve Aşamalı Açılım (Progressive Disclosure)
+## Article 1 — The Harness Theorem
 
-Büyük dil modellerinde sistem istemine (system prompt) yığılan her gereksiz kural satırı, dikkat (attention) dağılımında sinyal-gürültü oranını düşürür ve her araç turunda tekrar tekrar faturalandırılır.
+A foundation model's raw intelligence (`Gemini 4 Carbon` / `Neon`) is multiplied by the capabilities of its **harness**:
+- **Browser Chat Window:** Leaving a world-class chef in an empty room with a microwave. It cannot inspect the file tree, compile code, verify mobile overflow in a browser, or recover from its own errors.
+- **Full-Featured Antigravity Harness:** Giving that same chef a complete studio kitchen—local GPU/CLI tools (`FFmpeg`, `ComfyUI`, `Demucs`, `ADB`), live browser inspection, multi-agent orchestration (`run_workflow`, `/swarm`), and deterministic safety hooks (`hooks.json`).
 
-1. **Her Zaman Açık Katman (`AGENTS.md` <= 60 Satır):** Yalnızca proje dizin haritası, doğrulama komutları, model yönlendirme tablosu ve 4-5 pazarlıksız güvenlik kuralı burada yaşar.
-2. **İhtiyaç Anında Açılan Katman (`skills/<ad>/SKILL.md` <= 150 Satır):** Ajan başlangıçta yalnızca yeteneklerin `name` ve `description` özetlerini görür. Yalnızca görev ilgili disipline girdiğinde tam `SKILL.md` belleğe alınır.
-3. **Derin Referans ve Yürütülebilir Betik Katmanı (`references/` & `scripts/`):** Uzun parametre tabloları `references/` altında, karmaşık kabuk/DSP/API zincirleri ise `scripts/` altında sıfır bağlam maliyetiyle tutulur.
-
----
-
-## Madde 3 — Örtük Önek Önbelleği Fiziği (Implicit Prefix Cache Physics)
-
-Gemini 4 mimarisinde örtük bağlam önbelleği (implicit context caching), ardışık turlarda paylaşılan önek (prefix) üzerinden **%90 ile %95 arasında girdi token indirimi** sağlar. Ancak:
-
-- **`thinking_level` Serileştirme Yasası:** Gemini 4 isteklerinde `thinking_level` parametresi, önek dizisinin en başında serileştirilir. Uzun bir kodlama veya araştırma oturumunun ortasında düşünme eforunu (`High` -> `Low` veya tersi) değiştirmek, önbellek anahtarını baştan bozar ve tüm geçmiş bağlamın tam fiyattan yeniden işlenmesine yol açar.
-- **Mimari Çözüm:** Ana oturumun düşünme seviyesini sabit tutun; farklı efor veya model gerektiren alt görevleri `Orchestrator` üzerinden veya `invoke_subagent` / `run_workflow` ile izole alt ajanlara devredin.
+**Law:** Never leave production work in abstract text chat. Prove every output through its native verification loop (build, test, screenshot, LUFS measurement, or watertight manifold check).
 
 ---
 
-## Madde 4 — Sistem-1 / Sistem-2 Bilişsel Ayrımı (`gemini-decision-2`)
+## Article 2 — Context Entropy & Progressive Disclosure
 
-İnsan bilişindeki hızlı sezgisel yargı (Sistem-1) ile derin analitik üretim (Sistem-2) ayrımı, ajan mimarisinde de birebir uygulanmalıdır:
+Every unnecessary line stuffed into a system prompt reduces attention signal-to-noise ratio and gets billed repeatedly on every tool turn.
 
-- **Sistem-1 (`gemini-decision-2`):** Evet/Hayır uygunluk kontrolü (`noul` `[0, 1]`), kategori seçimi (`choice`) ve 1-10 kalite rubriği puanlaması (`score`) görevlerinde tek kelime metin üretmez (**`0` output token**, ~600ms). Büyük veri kümelerinin %80'ini kapıda eler ve üretilen arayüz/görselleri **Visual Hill-Climb Ratchet (`v1 -> v2 -> v3`)** döngüsünde nesnel olarak puanlar.
-- **Sistem-2 (`Gemini 4 Carbon` / `Neon`):** Yalnızca Sistem-1 elemesinden geçen yüksek değerli hedeflerde ve derin mimari, algoritma, kod veya senaryo üretiminde devreye girer.
-
----
-
-## Madde 5 — Bulut Frontier + Yerel Donanım Simbiyozu
-
-En verimli üretim hattı ne "sadece bulut API" ne de "sadece yerel model" yaklaşımıdır; her iş yükünü fiziksel üstünlüğü olan katmana yönlendirmektir:
-
-- **Bulut Frontier Katmanı:** `1M` bağlamlı çoklu dosya muhakemesi (`Carbon`/`Neon`), yüksek tipografi ve sahne anlayışlı görsel/katmanlı SVG/RGBA üretimi (`Nano Banana 3`), kilitli kare tutarlı video (`Omni 1.2 Flash`), gerçek zamanlı etkileşimli dünya simülasyonu (`Genie 4`), çok turlu 48 kHz müzik kompozisyonu (`Lyria 4`) ve doğal nefes/duygu kontrollü konuşma (`Gemini 3.8 TTS`).
-- **Yerel Donanım (GPU / CPU / WASM) Katmanı:** Kayıpsız 24-bit WAV stem ayrıştırma (`Demucs`), özel vokal tını dönüşümü (`RVC`), özel LoRA/ControlNet toplu görsel işleme (`ComfyUI`), sıfır maliyetli 4x toplu çözünürlük artırma (`Real-ESRGAN`), EBU R128 `-14 LUFS` ses mastering ve video kurgu (`FFmpeg`), su geçirmez CSG katı modelleme (`manifold-3d` / `build123d`) ve gerçek cihaz doğrulaması (`ADB`).
+1. **Always-On Layer ([`rules/AGENTS.md`](./rules/AGENTS.md) <= 60 lines):** Holds only project boundaries, verification commands, the model routing table, and 4–5 non-negotiable guardrails.
+2. **On-Demand Layer (`skills/<name>/SKILL.md` <= 180 lines):** Agents initially load only each skill's YAML `name` and `description`. Full procedures enter context strictly when a task enters that domain.
+3. **Deep Reference & Executable Layer (`references/` & `scripts/`):** Long parameter matrices live under `references/`, and complex shell/DSP/API pipelines live under `scripts/` at zero standing context cost.
 
 ---
 
-## Madde 6 — Deterministik Kanca Güvencesi (Prompt Değil, Kod Kapısı)
+## Article 3 — Implicit Prefix Cache Physics
 
-Güvenlik, kodlama standardı ve yayın kuralları yalnızca doğal dil ricalarına emanet edilemez:
-- Yıkıcı kabuk komutları ve onaysız canlı sistem müdahaleleri `.agents/hooks.json` (`PreToolUse`) tarafından çalışma anında yakalanır.
-- UTF-8 BOM kirliliği, sızan API anahtarları, 60 satırı aşan `AGENTS.md` şişmesi ve bozuk manifestolar `scripts/verify_repo.py` tarafından deterministik olarak reddedilir.
-- Dış dünyaya giden toplu e-posta, mesaj veya üretim veritabanı yazımları her zaman **taslak/onay (draft-first / human-in-the-loop)** kapısından geçer.
+In the Gemini 4 architecture, implicit context caching delivers a **90–95% input token discount** across consecutive turns sharing an identical prefix. However:
+
+- **The `thinking_level` Serialization Law:** Gemini 4 serializes `thinking_level` at the very start of the prompt prefix. Toggling effort mid-session (`High` -> `Low` or vice versa) invalidates the cache key from byte 0 and forces the entire conversation history to be re-processed at full price.
+- **Architectural Fix:** Keep the primary session's `thinking_level` constant. Delegate tasks that require a different effort tier or fresh context to isolated subagents via `Orchestrator`, `invoke_subagent`, or `run_workflow`.
+
+---
+
+## Article 4 — System-1 / System-2 Cognitive Split (`gemini-decision-2`)
+
+The distinction between fast intuitive judgment (System-1) and deep analytical synthesis (System-2) maps directly onto agent architecture:
+
+- **System-1 (`gemini-decision-2`):** For yes/no gating (`noul` `[0, 1]`), categorical routing (`choice`), and 1–10 rubric scoring (`score`), it emits **`0` output tokens** (~600ms latency). Use it to filter 80% of noisy candidates at the door and objectively score rendered UI/media in a **Visual Hill-Climb Ratchet (`v1 -> v2 -> v3`)**.
+- **System-2 (`Gemini 4 Carbon` / `Neon`):** Reserve generative frontier reasoning for high-signal targets that pass System-1 triage, and for deep architecture, algorithms, code, or storytelling.
+
+---
+
+## Article 5 — Cloud Frontier + Local Hardware Symbiosis
+
+The optimal production pipeline is neither "cloud-only" nor "local-only"—it routes each workload to the layer with the strongest physical advantage:
+
+- **Cloud Frontier Layer:** `1M`-context multi-file reasoning (`Carbon`/`Neon`), typography-accurate visual/SVG/RGBA synthesis (`Nano Banana 3`), locked-keyframe video (`Omni 1.2 Flash`), real-time interactive worlds (`Genie 4`), multi-turn 48 kHz music composition (`Lyria 4`), and expressive TTS (`Gemini 3.8 TTS`).
+- **Local Hardware Layer (GPU / CPU / WASM):** Lossless 24-bit WAV stem separation (`Demucs`), custom vocal timbre conversion (`RVC`), batch LoRA/ControlNet pipelines (`ComfyUI`), zero-cost 4× upscaling (`Real-ESRGAN`), EBU R128 `-14 LUFS` mastering and video assembly (`FFmpeg`), watertight CSG modeling (`manifold-3d` / `build123d`), and real device validation (`ADB`).
+
+---
+
+## Article 6 — Deterministic Hook Assurance (Code Gates Over Prompts)
+
+Safety, encoding hygiene, and release discipline must never rely on polite natural-language reminders alone:
+- Destructive shell commands and unapproved live mutations are intercepted at runtime by [`hooks.json`](./hooks.json) (`PreToolUse`).
+- UTF-8 BOM contamination, leaked API keys, `AGENTS.md` bloat (>60 lines), broken Markdown links, and invalid SemVer manifests are deterministically rejected by [`scripts/verify_repo.py`](./scripts/verify_repo.py) and [`tests/`](./SECURITY.md).
+- Outbound emails, DMs, or production database writes always pass through a **draft-first / human-in-the-loop** gate.

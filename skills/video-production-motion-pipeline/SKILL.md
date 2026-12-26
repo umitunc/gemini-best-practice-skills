@@ -37,6 +37,6 @@ Never gamble on raw text-to-video alone when visual consistency, brand identity,
 
 ## 3. Programmatic 9:16 Reels, Animated Mascots & Retention (Remotion)
 
-When producing vertical educational Reels/Shorts in **Remotion** instead of raw AI video clips, pair this pipeline with [`remotion-reels-broadcast-storytelling`](../17-remotion-reels-broadcast-storytelling/SKILL.md):
+When producing vertical educational Reels/Shorts in **Remotion** instead of raw AI video clips, pair this pipeline with [`remotion-reels-broadcast-storytelling`](../remotion-reels-broadcast-storytelling/SKILL.md):
 - **Anti-Slide-Deck Law:** Combine moving backdrops, animated diagrams, a multi-pose 2D animated mascot (`shocked`, `explaining`, `pointing`, `celebrate`) with **30fps RMS `audioEnv`** energy/lip-sync, and keyword-highlighted captions.
 - **Retention Mechanics:** Start with a **1.3-second in-media-res hook**, trigger a visual pattern interrupt (`CameraRig` zoom/shake or pose swap) every **2–3 seconds**, and follow an **Open-Loop 4-act arc** (`35–55s` target) ending with a sharp dilemma CTA.
