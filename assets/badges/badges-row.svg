@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="22" viewBox="0 0 580 22" role="img" aria-label="MIT | v1.2.0 | agy strict: 0 warnings | 0 telemetry AST audited">
+  <g font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" text-rendering="geometricPrecision">
+    <rect x="0" y="1" width="92" height="20" rx="4" fill="#2563eb"/>
+    <rect x="0" y="1" width="50" height="20" rx="4" fill="#334155"/>
+    <rect x="46" y="1" width="4" height="20" fill="#334155"/>
+    <text x="25" y="14.5">license</text>
+    <text x="71" y="14.5">MIT</text>
+
+    <rect x="100" y="1" width="100" height="20" rx="4" fill="#059669"/>
+    <rect x="100" y="1" width="52" height="20" rx="4" fill="#334155"/>
+    <rect x="148" y="1" width="4" height="20" fill="#334155"/>
+    <text x="126" y="14.5">version</text>
+    <text x="176" y="14.5">1.2.0</text>
+
+    <rect x="208" y="1" width="170" height="20" rx="4" fill="#16a34a"/>
+    <rect x="208" y="1" width="82" height="20" rx="4" fill="#334155"/>
+    <rect x="286" y="1" width="4" height="20" fill="#334155"/>
+    <text x="249" y="14.5">agy --strict</text>
+    <text x="334" y="14.5">0 warnings</text>
+
+    <rect x="386" y="1" width="194" height="20" rx="4" fill="#0284c7"/>
+    <rect x="386" y="1" width="42" height="20" rx="4" fill="#334155"/>
+    <rect x="424" y="1" width="4" height="20" fill="#334155"/>
+    <text x="407" y="14.5">trust</text>
+    <text x="504" y="14.5">0 telemetry · AST audited</text>
+  </g>
+</svg>

@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/badges/status-strip.svg" width="580" height="22" alt="" />
+  <img src="./assets/badges/badges-row.svg" width="580" height="22" alt="" />
 </p>
 
 <p align="center">
