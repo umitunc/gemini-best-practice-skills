@@ -9,8 +9,11 @@ import re
 import sys
 
 DENY_PATTERNS = [
-    (r"\brm\s+-rf\s+/(?:\s|$)", "Blocked destructive root deletion command."),
-    (r"\bgit\s+push\s+.*--force\s+.*\b(main|master)\b", "Force-pushing to main/master is blocked by constitution."),
+    (r"\brm\s+-rf\s+/(?:\s|$|\*)", "Blocked destructive root deletion command."),
+    (
+        r"\bgit\s+push\b(?=.*(?:\s--force\b|\s-f\b))(?=.*\b(?:main|master)\b)",
+        "Force-pushing to main/master is blocked by constitution.",
+    ),
     (r"\bdrop\s+database\b", "Blocked destructive DROP DATABASE statement."),
 ]
 
@@ -21,7 +24,7 @@ ASK_PATTERNS = [
 
 def main() -> int:
     try:
-        raw = sys.stdin.read()
+        raw = sys.stdin.buffer.read().decode("utf-8-sig", errors="replace")
         if not raw.strip():
             print(json.dumps({"decision": "allow"}))
             return 0
