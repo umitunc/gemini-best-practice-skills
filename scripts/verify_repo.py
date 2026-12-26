@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 UTF8_BOM = b"\xef\xbb\xbf"
@@ -57,6 +58,11 @@ def check_no_bom_secrets_or_corruption(root: Path, errors: list[str]) -> int:
             errors.append(f"[CORRUPTION] {rel} contains replacement or vertical-tab control characters.")
         if SECRET_RE.search(text):
             errors.append(f"[SECRET] Potential credential pattern detected in {rel}.")
+        if path.suffix.lower() == ".svg":
+            try:
+                ET.fromstring(text)
+            except ET.ParseError as exc:
+                errors.append(f"[SVG_XML] {rel} is not valid XML: {exc}")
     return checked
 
 
