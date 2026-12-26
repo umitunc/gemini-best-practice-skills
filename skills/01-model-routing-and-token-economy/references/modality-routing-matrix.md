@@ -1,0 +1,15 @@
+# 2026 Gemini Modality & API Surface Reference
+
+> Always use `google-genai >= 3.8.0` (Python) or `@google/genai >= 3.8.0` (TypeScript/JavaScript). Never use deprecated `gemini-1.5-*`, `gemini-2.0-*`, `gemini-2.5-*`, `gemini-4-argon`, `lyria-realtime-exp`, or legacy `google-generativeai` packages.
+
+| Modality / Domain | Primary Model | API Version | Key Capabilities & Constraints |
+| :--- | :--- | :--- | :--- |
+| **Image Gen, Edit, RGBA, SVG & Perception** | `gemini-nano-banana-3` (fallback: `gemini-nano-banana-2.1`) | `v1` core; `v1beta` for `8K`, `image/png`, `background="transparent"`, `upscale`, `svg_layering`, hard masks | Paid tier (`1K`/`2K`/`4K`/`8K`). Omit `max_output_tokens`. `thinking_level`: `"minimal" \| "medium" \| "high"` (`"low"` fails 400). Timeout `>= 300_000` ms. |
+| **Generative Video & Editing** | `gemini-omni-1.2-flash` | `v1` Interactions | `3s-15s` clips (`360p`..`4k`, `16:9` / `9:16`), first-frame, first+last frame (`<=10s`), extend (`<=30s` total), up to 6 image refs across gen/edit/extend, video refs on new gen only. |
+| **Interactive 3D/Video Worlds** | `models/genie-4` | `v1beta` Live Interactions | Real-time `720p @ 24fps` + `48kHz` stereo audio (`120s` max). Browser WebRTC with ephemeral `auth_tokens`. Always call `complete()` to stop billing. |
+| **Music Generation & Stem Inpainting** | `lyria-4` (or `lyria-3.5` for image-to-music) | `v1beta` Interactions | Paid tier (`$0.10/song`), `48 kHz` stereo MP3 or lossless WAV (`45s-5m`). Instrumental-only audio ref (`>=3s`, vocals rejected). Multi-turn edits via `previous_interaction_id`. |
+| **Expressive TTS & Voice Design** | `gemini-3.8-flash-tts` (`-lite-tts` for high volume) | `v1` / `v1beta` Voices | Verbatim transcript only. Put persona in `-v` / `voices create`, delivery in `--style` / `speech_metadata`, and point vocalizations in `<short pause>`, `<breath>`, `<sigh>`. |
+| **Batch Audio Transcription** | `gemini-transcribe-1` | `v1beta` Interactions | Up to `8h` audio (`background=True` for `1-8h`), 93 languages, 1,000 `custom_vocabulary` terms, word UTF-8 byte offsets, speaker diarization (`<=8` speakers, `<=15m` chunks). |
+| **Real-Time Conversational AV** | `gemini-live-1` (turn-based) / `gemini-live-duplex-1` (full-duplex) | `v1beta` Live Interactions (`store=False`) | WebRTC + ephemeral `auth_tokens` preferred. Lowercase `thinking_level` on Live Interactions (`UPPERCASE` on `BidiGenerateContent`). `gemini-4-live-translate` for 70+ lang S2S. |
+| **Calibrated Decisions & Rubrics** | `gemini-decision-2` | `v1beta` (`client.decisions.create`) | `262k` input, `0` output tokens (`$0.10 / 1M` input). Evaluates 1..1,000 `noul` (`[0,1]`), `choice`, and `score` questions in one pass. `ultra_high` resolution is image-only. |
+| **Multimodal & Text Embeddings** | `gemini-embedding-2` (multimodal) / `gemini-embedding-001` (text) | `v1` `embed_content` | `3072` default MRL (`1536`, `768`). Embed `gemini-embedding-2` items individually (list inputs aggregate into one vector) using inline `task: ... \| query: ...` formatting. |

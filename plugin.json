@@ -1,0 +1,21 @@
+{
+  "name": "gemini-best-practice-skills",
+  "displayName": "Gemini & Antigravity Best Practice Skills",
+  "version": "1.0.0",
+  "description": "Complete constitution, token-optimal model router, deterministic safety hooks, and 16 production skills spanning software architecture, UI/motion craft, 3D/CAD, game/VR dev, hybrid music/vocal production, generative video, and visual art.",
+  "author": {
+    "name": "Umit Tunc",
+    "url": "https://github.com/umitunc"
+  },
+  "homepage": "https://github.com/umitunc/gemini-best-practice-skills",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/umitunc/gemini-best-practice-skills.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Route my project across Gemini models and set up a lean <60-line AGENTS.md constitution",
+    "Run a /grill-me architecture interview, vertical Mermaid spec, and TDD slice plan for a new feature",
+    "Design a hybrid local + Gemini multimodal pipeline for video, 48kHz music, 3D/CAD, or UI visual QA"
+  ]
+}
