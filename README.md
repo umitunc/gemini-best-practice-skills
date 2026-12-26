@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml"><img src="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml/badge.svg" alt="3-OS Security & Plugin CI" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.2.0-emerald.svg" alt="Version: 1.2.0" /></a>
-  <img src="https://img.shields.io/badge/agy%20plugin%20validate---strict%200%20warnings-success.svg" alt="agy strict validated" />
-  <a href="./SECURITY.md"><img src="https://img.shields.io/badge/trust-0%20telemetry%20%2F%20AST%20audited-0ea5e9.svg" alt="Zero Telemetry AST Audited" /></a>
+  <a href="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml"><img src="https://github.com/umitunc/gemini-best-practice-skills/actions/workflows/verify.yml/badge.svg" alt="3-OS Security &amp; Plugin CI" /></a>
+  <a href="./LICENSE"><img src="./assets/badges/license-mit.svg" alt="License: MIT" /></a>
+  <a href="./CHANGELOG.md"><img src="./assets/badges/version.svg" alt="Version: 1.2.0" /></a>
+  <a href="./docs/IMPLEMENTATION_PLAN.md"><img src="./assets/badges/agy-strict.svg" alt="agy strict validated: 0 warnings" /></a>
+  <a href="./SECURITY.md"><img src="./assets/badges/zero-telemetry.svg" alt="Zero Telemetry AST Audited" /></a>
 </p>
 
 > A strict-validated **Google Antigravity Plugin**, **Engineering & Creative Constitution**, **Token-Optimal Model Router**, **Zero-Network Safety Hooks (`hooks.json`)**, and **17 SemVer-Versioned Progressive-Disclosure Agent Skills (`SKILL.md`)** compatible with **Google Antigravity**, **Gemini CLI**, **Claude Code**, **Cursor**, **GitHub Copilot**, and **Codex CLI**.
